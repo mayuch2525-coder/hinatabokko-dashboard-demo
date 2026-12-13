@@ -88,7 +88,7 @@ main{padding:0 13px 16px}.top{margin-bottom:16px}.top .control{margin-left:0}.pa
 @media(max-width:560px){.sales-kpis{grid-template-columns:1fr 1fr}.sales-kpi:first-child{grid-column:1/-1}.sales-kpi:first-child strong{font-size:2.9rem}.sales-kpi{padding:11px}.sales-block{padding:10px}}
 </style></head><body>
 <a class="skip" href="#main">本文へ移動</a><div class="layout"><div class="rail" id="rail" role="group" aria-label="主要業務へのショートカット"></div><button class="scrim" tabindex="-1" aria-label="メニューを閉じる"></button><aside id="sidebar"><div class="brand"><span class="tag">Care Operations / Demo</span><strong>福祉事業所デモ</strong></div><button id="menuClose" type="button">メニューを閉じる</button><nav id="nav" aria-label="業務メニュー"></nav><footer class="side-foot">福祉事業所の公開サンプル</footer></aside>
-<main id="main" tabindex="-1"><div class="top"><button id="mobileMenu" type="button" class="action" aria-controls="sidebar" aria-expanded="false">☰ 業務メニュー</button><span class="badge">公開デモ・すべて架空データ</span><div class="control"><label for="theme">配色</label><select id="theme"></select><label for="month">表示月</label><input id="month" type="month" value="2027-01"><button class="action" id="resetMonth">全期間</button></div></div>
+<main id="main" tabindex="-1"><div class="top"><button id="mobileMenu" type="button" class="action" aria-controls="sidebar" aria-expanded="false">☰ 業務メニュー</button><span class="badge">公開デモ・すべて架空データ</span><div class="control"><label for="month">表示月</label><input id="month" type="month" value="2027-01"><button class="action" id="resetMonth">全期間</button></div></div>
 <div id="view"></div><p id="notice" role="status"></p><footer class="footer">HTML単体で動作。入力は試用中だけ保持され、再読み込みで消えます。個人情報・給与情報は入力しないでください。</footer></main></div>
 <dialog id="dialog"><form id="form"><h2 id="editTitle">サンプル行を追加</h2><div id="fields" class="fields"></div><div class="buttons"><button class="action" type="button" id="cancel">キャンセル</button><button class="action primary" type="submit">反映する</button></div></form></dialog>
 <script>
@@ -133,8 +133,7 @@ function applyTheme(index){
  root.style.setProperty('--focus',index===1?'#A9B0FF':p[8]);
  root.style.colorScheme=(index===1||index===9)?'dark':'light';root.dataset.theme=String(index+1);
 }
-const chooser=$('#theme');palettes.forEach((p,i)=>{const o=node('option',String(i+1).padStart(2,'0')+' '+p[0]);o.value=i;chooser.append(o)});
-chooser.value='1';chooser.onchange=()=>applyTheme(Number(chooser.value));applyTheme(1);
+applyTheme(1);
 const isNarrow=matchMedia('(max-width:760px)');
 function menu(open,returnFocus=true){const shown=open&&isNarrow.matches;document.body.classList.toggle('menu-open',shown);$('#mobileMenu').setAttribute('aria-expanded',String(shown));$('#main').inert=shown;if(shown)$('#menuClose').focus();else if(returnFocus&&isNarrow.matches)$('#mobileMenu').focus();}
 $('#mobileMenu').onclick=()=>menu(true);$('#menuClose').onclick=()=>menu(false);$('.scrim').onclick=()=>menu(false);
