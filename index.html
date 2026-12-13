@@ -1,0 +1,291 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>福祉事業所デモ｜総合業務ダッシュボード</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#16342d;background:#f1f5f0}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ac5523;outline-offset:3px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}aside{background:#102e27;color:#f7fff7;padding:24px 14px}.brand{padding:5px 12px 20px}.brand strong{display:block;font-size:1.38rem;letter-spacing:.03em}.tag{font:700 .76rem/1.6 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}.brand .tag{color:#b7d4c0}nav{display:grid;gap:5px}nav .section-label{font-size:.81rem;font-weight:750;color:#b7d4c0;margin:16px 12px 1px}nav button{border:0;text-align:left;background:none;color:inherit;border-radius:10px;min-height:45px;padding:7px 12px;font-size:.95rem;font-weight:650}nav button:hover{background:#24493e}nav button[aria-current=page]{background:#ddf29d;color:#183526}main{padding:clamp(14px,3.4vw,48px);min-width:0;max-width:1480px;width:100%;margin:auto;align-self:start}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.badge{background:#feeed4;border:1px solid #dac49f;border-radius:999px;padding:2px 11px;color:#623903;font-size:.86rem;font-weight:750}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4vw,3.1rem);letter-spacing:-.07em;line-height:1.16}h2{font-size:1.3rem;line-height:1.4}a.skip{position:absolute;top:-10rem}.skip:focus{top:0;background:white;z-index:4;padding:10px}.control{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.9rem}input,select{min-height:42px;border:1px solid #97afa1;border-radius:8px;padding:6px 11px;background:white}.hero{padding:clamp(18px,3vw,37px);border-radius:18px;background:linear-gradient(115deg,#164137 52%,#246653);color:#f8fff7;margin-bottom:19px;position:relative;overflow:hidden}.hero .tag{color:#daeeae}.hero p:not(.tag){margin-top:.7rem;color:#e4f2e8}.hero h1{margin:.35rem 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.card,.box{background:#fff;border:1px solid #cddad0;border-radius:14px}.card{min-height:110px;padding:15px;text-align:left;display:grid;align-content:center;gap:1px}.card:hover{border-color:#1b795c;background:#f9fcf8}.card strong{display:block;font-size:clamp(1.25rem,2.45vw,2.1rem);letter-spacing:-.05em;white-space:nowrap}.card small,.muted{color:#51655e}.box{padding:clamp(13px,2.4vw,24px);margin:0 0 16px}.pair{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}#heading{margin-bottom:15px}.box-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.action{min-height:43px;border:1px solid #95afa0;background:white;border-radius:8px;font-weight:700;padding:6px 13px}.action.primary{background:#174f3e;color:white;border-color:#174f3e}.action:hover{box-shadow:inset 0 0 0 1px currentColor}.scroll{overflow:auto;max-width:100%;margin-top:8px}.scroll:focus-visible{outline:2px solid #99450c}table{border-collapse:collapse;text-align:left;width:100%;font-size:.93rem}th,td{padding:12px 10px;border-bottom:1px solid #dde8df;vertical-align:top;min-width:95px}th{white-space:nowrap;background:#edf4ee;color:#26493b;font-size:.86rem}td:first-child{white-space:nowrap}.chip{display:inline-block;border-radius:999px;background:#ffecd8;color:#683808;padding:2px 9px;white-space:nowrap;font-weight:700;font-size:.84rem}.chip.ok{background:#e2f2e5;color:#215738}.task{width:100%;background:none;border:0;border-bottom:1px solid #e2ebe3;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 1px;min-height:46px}.task small{display:block;color:#4e675b}.task:hover strong{text-decoration:underline}.barrow{display:grid;grid-template-columns:minmax(4.4rem,1fr) 2fr auto;gap:9px;align-items:center;margin:.7rem 0;font-size:.88rem}.bar{height:11px;background:#edf2ee;border-radius:99px;overflow:hidden}.bar i{height:100%;display:block;background:#38806b;border-radius:99px}.helper{color:#415d52;background:#e8f1e9;border-left:4px solid #6b9c81;padding:10px 13px;margin-bottom:15px}.footer{font-size:.86rem;color:#4f6259;padding:8px 0}.skip,[hidden]{display:none}.skip:focus{display:block}dialog{padding:0;color:#16342d;background:white;border:1px solid #94afa0;border-radius:16px;width:min(96%,630px);max-height:90vh}dialog::backdrop{background:#152a24aa}dialog form{padding:20px}dialog h2{margin-bottom:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{display:grid;gap:3px;min-width:0}.fields input{min-width:0;width:100%}.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.empty{padding:18px;background:#f4f8f4;border-radius:8px;color:#52695e}@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}}@media(max-width:735px){.layout{grid-template-columns:1fr}aside{padding:10px 13px}.brand{padding:0 3px 6px}.brand strong{font-size:1.1rem}.brand .tag{display:none}nav{display:flex;overflow:auto;gap:5px;padding:2px 0 5px}nav button{white-space:nowrap;background:#1a4538;flex:none}nav .section-label{display:none}.top{margin-bottom:9px}.card{padding:11px;min-height:92px}.card small{font-size:.8rem}.fields{grid-template-columns:1fr}.hero{margin-bottom:13px}}
+
+:root{--rail:#111115;--side:#202027;--paper:#F4F2F8;--panel:#FFFFFF;--ink:#231D32;--muted:#5F5571;--accent:#6846A5;--selected:#DFD0FF;--on:#F4F2FA;--side-muted:#BBC0CC;--primary-ink:#fff;--line:color-mix(in srgb,var(--ink) 17%,var(--panel))}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Noto Sans CJK JP",Meiryo,system-ui,sans-serif}
+.layout{grid-template-columns:60px 230px minmax(0,1fr);min-height:100vh}
+.rail,aside{position:sticky;top:0;height:100dvh;align-self:start;overflow:auto;scrollbar-width:thin}
+.rail{padding:14px 7px;background:var(--rail);color:var(--on);display:flex;flex-direction:column;align-items:center;gap:9px}
+.rail button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--side);color:inherit;font-size:13px;font-weight:750;position:relative}
+.rail button:hover,.rail button[aria-pressed=true]{border-radius:12px;background:var(--selected);color:var(--selected-ink,#171522)}
+.rail button[aria-pressed=true]::before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:3px;background:var(--selected-mark,var(--selected));border-radius:0 3px 3px 0}
+.rail .divider{width:27px;height:1px;background:#ffffff33;margin:3px 0}
+aside{background:var(--side);color:var(--on);padding:0;display:flex;flex-direction:column}
+.brand{padding:18px 15px 14px;border-bottom:1px solid #ffffff23}.brand strong{font-size:16px}.brand .tag{display:block;color:var(--side-muted);font-size:10px}
+nav{display:grid;overflow:visible;padding:9px 9px 18px;gap:3px}
+nav .section-label{display:block;padding:8px 6px;margin:9px 0 0;color:var(--side-muted);font-size:11px;letter-spacing:.04em}
+nav button{display:flex;align-items:center;gap:9px;background:transparent;white-space:normal;border-radius:6px;padding:6px 8px;min-height:35px;font-size:13px;font-weight:500}
+nav button:hover{background:#ffffff19}nav button[aria-current=page]{background:var(--selected);color:var(--selected-ink,#181522);font-weight:750}
+nav .channel-mark{opacity:.72;min-width:15px;font-size:15px;font-family:system-ui}
+.side-foot{margin-top:auto;border-top:1px solid #ffffff25;padding:11px 15px;color:var(--side-muted);font-size:11px}
+main{padding:0 28px 22px;max-width:1600px}
+.top{min-height:68px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:21px;justify-content:flex-start;gap:10px}
+.top .control{margin-left:auto}.top .badge{margin-right:4px}
+.badge{background:var(--panel);color:var(--muted);border:1px solid var(--line);font-size:11px}
+input,select{background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:7px;min-height:38px}
+.hero{border-radius:0;padding:0 0 13px;background:none;color:var(--ink);margin:0}
+.hero .tag,.hero p:not(.tag),.muted,.footer,#notice,.card small,.task small{color:var(--muted)}
+.hero h1,h1{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.03em}.hero p:not(.tag){margin-top:6px}
+.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.card:hover,.task:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.card strong{font-variant-numeric:tabular-nums}
+.bar{background:color-mix(in srgb,var(--accent) 13%,var(--panel))}.bar i{background:var(--accent)}
+.action,.task{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.action:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.action.primary{background:var(--accent);color:var(--primary-ink);border-color:var(--accent)}
+.action.primary:hover{filter:brightness(.92)}
+.helper,th{background:color-mix(in srgb,var(--accent) 9%,var(--panel));color:var(--ink);border-color:var(--line)}
+tr td,.footer,.box-head{border-color:var(--line)}.empty{background:color-mix(in srgb,var(--accent) 7%,var(--panel));color:var(--muted)}.helper{border-left-color:var(--accent)}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:2px}
+aside button:focus-visible,.rail button:focus-visible{outline-color:var(--selected-mark,var(--selected))}
+#mobileMenu,#menuClose{display:none}.scrim{display:none}
+@media(max-width:1030px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}}
+@media(max-width:760px){
+.layout{display:block}.rail{position:fixed;width:57px;left:0;top:0;z-index:9;display:none}
+aside{position:fixed;left:57px;top:0;width:min(240px,calc(100% - 68px));z-index:9;display:none}
+.menu-open .rail,.menu-open aside{display:flex}.menu-open .scrim{display:block;position:fixed;inset:0;background:#0009;border:0;z-index:8}
+#mobileMenu,#menuClose{display:inline-flex;align-items:center;min-height:42px}
+#menuClose{margin:7px 9px;background:transparent;color:var(--on);border:1px solid #ffffff45;border-radius:6px;justify-content:center}
+main{padding:0 13px 16px}.top{margin-bottom:16px}.top .control{margin-left:0}.pair{grid-template-columns:1fr}
+.rail button{min-height:44px}nav button{min-height:44px}
+}
+
+#nav .channel-block{border:0;padding:0;margin:0}
+#nav .channel-title{padding:6px 8px;min-height:37px;width:100%;display:flex;align-items:center;gap:5px;color:var(--side-muted);font-size:12px;font-weight:750;margin:7px 0 2px}
+#nav .channel-title[aria-expanded=true]{color:var(--on)}
+#nav .thread-list{display:grid;gap:3px;margin:0 0 0 13px;padding-left:4px;border-left:1px solid #ffffff35}
+#nav .thread-list button{width:100%}
+.sales-title{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sales-title .eyebrow{color:var(--muted);font-size:.79rem;font-weight:700;margin:0 0 4px}
+.sales-title p{color:var(--muted);margin-top:5px}
+.sales-kpis{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:11px;margin-bottom:14px}
+.sales-kpi{background:var(--panel);border:1px solid var(--line);padding:13px 15px;border-radius:9px;min-width:0}
+.sales-kpi:first-child{border-top:3px solid var(--focus,var(--accent));padding-top:11px}
+.sales-kpi h2{font-size:.84rem;color:var(--muted);line-height:1.3}
+.sales-kpi strong{font-size:clamp(1.95rem,3.9vw,4.05rem);display:block;font-weight:800;line-height:1.16;margin:3px 0 5px;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sales-kpi small,.sales-legend{color:var(--muted);font-size:.78rem}
+.sales-layout{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:11px;align-items:start}
+.sales-stack{display:grid;gap:11px;min-width:0}
+.sales-block{padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:0}
+.sales-block h2{font-size:1.03rem}.sales-block header p{font-size:.79rem;color:var(--muted)}
+.sales-block table{font-variant-numeric:tabular-nums}
+.sales-block th,.sales-block td{padding:7px 5px;min-width:0;vertical-align:middle;white-space:nowrap}
+.sales-block th{font-size:.72rem;text-align:right}
+.sales-block th:first-child{text-align:left}
+.sales-block td:not(:first-child){text-align:right}
+.sales-block tbody tr:last-child td{border-bottom:0}
+.sales-block .amount,.sales-block .rate{font-weight:800;font-size:clamp(1.02rem,1.45vw,1.38rem);letter-spacing:-.03em}
+.sales-overflow{overflow:auto;max-width:100%}
+.sales-more{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
+.sales-source{margin-top:14px}.sales-source summary,.sales-more summary{cursor:pointer;padding:7px 0}
+.sales-source .box{margin-top:9px}.sales-source #heading{display:none}
+.sales-legend{margin:12px 0}
+@media(max-width:1200px){.sales-layout{grid-template-columns:1fr 1fr}.sales-kpi strong{font-size:clamp(1.55rem,3vw,2.65rem)}}
+@media(max-width:940px){.sales-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.sales-kpis{grid-template-columns:1fr 1fr}.sales-kpi:first-child{grid-column:1/-1}.sales-kpi:first-child strong{font-size:2.9rem}.sales-kpi{padding:11px}.sales-block{padding:10px}}
+</style></head><body>
+<a class="skip" href="#main">本文へ移動</a><div class="layout"><div class="rail" id="rail" role="group" aria-label="主要業務へのショートカット"></div><button class="scrim" tabindex="-1" aria-label="メニューを閉じる"></button><aside id="sidebar"><div class="brand"><span class="tag">Care Operations / Demo</span><strong>福祉事業所デモ</strong></div><button id="menuClose" type="button">メニューを閉じる</button><nav id="nav" aria-label="業務メニュー"></nav><footer class="side-foot">福祉事業所の公開サンプル</footer></aside>
+<main id="main" tabindex="-1"><div class="top"><button id="mobileMenu" type="button" class="action" aria-controls="sidebar" aria-expanded="false">☰ 業務メニュー</button><span class="badge">公開デモ・すべて架空データ</span><div class="control"><label for="theme">配色</label><select id="theme"></select><label for="month">表示月</label><input id="month" type="month" value="2027-01"><button class="action" id="resetMonth">全期間</button></div></div>
+<div id="view"></div><p id="notice" role="status"></p><footer class="footer">HTML単体で動作。入力は試用中だけ保持され、再読み込みで消えます。個人情報・給与情報は入力しないでください。</footer></main></div>
+<dialog id="dialog"><form id="form"><h2 id="editTitle">サンプル行を追加</h2><div id="fields" class="fields"></div><div class="buttons"><button class="action" type="button" id="cancel">キャンセル</button><button class="action primary" type="submit">反映する</button></div></form></dialog>
+<script>
+'use strict';
+const end=['要確認','予定','進行中','完了'];
+const defs={
+ sales:{title:'売上管理',desc:'サービス別の月次実績と目標を比較。請求・入金とは別に見ます。',cols:['対象日','サービス','事業所','売上実績（円）','売上目標（円）','状態'],rows:[['2027-01-31','居宅介護','障害','2860000','2900000','進行中'],['2027-01-31','行動援護','障害','1820000','1700000','進行中'],['2027-01-31','重度訪問介護','障害','1340000','1500000','要確認'],['2027-01-31','移動支援','移動','520000','500000','進行中'],['2027-01-31','計画相談支援','相談','510000','600000','進行中'],['2026-12-31','居宅介護','障害','2770000','2900000','完了']],note:'ここでは架空のサービス別売上を表示。請求額や入金額との重複集計はしません。'},
+ billing:{title:'請求・入金',desc:'請求額、入金額、差額、請求時の要確認事項を管理。',cols:['確認期限','請求対象','請求額（円）','入金額（円）','差額理由・次の確認','状態'],rows:[['2027-01-15','12月サービス分（障害）','5300000','0','翌月入金予定と照合','予定'],['2027-01-20','11月サービス分（移動）','500000','460000','差額の内訳を確認','要確認']],note:'差額だけで遅延とは判断しません。サービス提供月と入金予定日は本番で別項目にします。'},
+ accounting:{title:'経理・支払',desc:'支払予定、証憑、費用のチェック。',cols:['期限','項目','科目','金額（円）','証憑・次の確認','状態'],rows:[['2027-01-18','事務消耗品','消耗品費','12000','領収書を照合','要確認'],['2027-01-25','車両費','車両費','38000','請求書あり','予定'],['2027-01-08','通信費','通信費','18000','支払確認済み（架空）','完了']],note:'小口・振込の管理画面のひな形です。仕訳、税額、支払実行は行いません。'},
+ shifts:{title:'勤務・シフト',desc:'配置の予定と未割当を把握。実際の勤怠とは別に管理。',cols:['勤務日','チーム・事業所','担当','予定開始','予定終了','状態'],rows:[['2027-01-08','障害','スタッフA','09:00','18:00','予定'],['2027-01-09','移動','未割当','13:00','16:00','要確認']],note:'配置用のデモです。勤務割当や職員への通知は行いません。'},
+ attendance:{title:'勤怠管理',desc:'打刻・休憩・承認状況を確認し、締め前の漏れを拾います。',cols:['勤務日','スタッフ','出勤','退勤','休憩（分）','状態'],rows:[['2027-01-07','スタッフA','09:00','18:00','60','完了'],['2027-01-08','スタッフB','09:00','','60','要確認']],note:'この段階では給与計算や勤怠締めを行いません。実際の勤務記録は既存の勤怠原本へ。'},
+ records:{title:'実績記録・帳票',desc:'サービス提供記録、照合、記録票の準備を追います。',cols:['確認期限','記録の種類','事業所','担当','次の確認','状態'],rows:[['2027-01-13','月次実績記録票','移動','事務担当','予定と実績を分けて確認','要確認']],note:'予定と実績を混同しないための進捗欄です。楽々ケアやらくけあへの書き込みはしません。'},
+ quality:{title:'事故・改善管理',desc:'事故・ヒヤリハットや改善策のフォローに使う索引。',cols:['対応期限','区分','題名','担当','次の確認','状態'],rows:[['2027-01-30','改善','連絡フローの確認','運営担当','週次会議で改訂案をレビュー','進行中']],note:'事故や相談の本文はここに蓄積せず、権限を管理した原本で保存。'},
+ docs:{title:'書類・期限管理',desc:'更新、提出、点検の期限と原本の保管先を追います。',cols:['期限','書類・項目','担当','原本の保管先（例）','状態'],rows:[['2027-01-28','事業所の月次チェック表','運営担当','社内保管庫の管理用フォルダ','予定']],note:'デモには実際の共有URLを入れていません。原本リンクは本番の閲覧権限設計後に登録。'},
+};
+Object.assign(defs,{
+ training:{title:'加算関連研修',desc:'実施状況、出席、証拠書類、未受講者の対応を確認。',cols:['実施日','研修名','関連項目','出席／対象','不足・次の対応','担当','対応期限','状態'],rows:[['2027-01-11','支援記録の書き方','個別研修計画','12／14','欠席2名の振替日を決める','研修担当','2027-01-16','要対応'],['2027-01-09','緊急時の連絡演習','職員研修','14／14','出席簿を添付する','研修担当','2027-01-15','資料待ち'],['2026-12-20','接遇と意思決定支援','個別研修計画','14／14','出席簿・資料・報告書を保管済み','研修担当','2026-12-24','確認済み']],note:'確認済みは社内の書類確認です。加算の算定可否は判定しません。研修計画、資料、出席簿、レポートは原本側で管理します。'},
+ committees:{title:'委員会議事録',desc:'開催と議事録の確認に加え、決定事項と次の対応を追います。',cols:['開催日','委員会','決定事項','次の対応','担当','対応期限','状態'],rows:[['2027-01-03','感染対策','備蓄場所を統一','各班に保管場所を周知','総務担当','2027-01-14','周知待ち'],['2027-01-08','虐待防止','相談経路を再確認','議事録案を委員長が確認','委員長','2027-01-15','確認待ち'],['2027-01-10','身体拘束等適正化','事例検討の手順を改訂','改訂版を配布済み','記録担当','2027-01-12','完了']],note:'議事録の承認と決定事項の実行は別です。個別の支援内容がある原本は閲覧権限を限定します。'},
+ weekly:{title:'週次会議・議事録',desc:'開催日で週を把握し、議題・決定事項・担当・持ち越しを追跡。',cols:['会議日','議題','決まったこと','担当','対応期限','状態'],rows:[['2027-01-07','訪問調整','未確定の時間帯を各班で照合','配車担当','2027-01-14','進行中'],['2027-01-14','帳票準備','初回訪問の担当者に持参表を配布','事務担当','2027-01-22','未着手'],['2027-01-07','備品補充','持ち出し用の手袋を補充','備品担当','2027-01-12','完了']],note:'同じ会議の宿題が複数あれば行を分け、未完了分を次回に引き継ぎます。'},
+ monitor:{title:'相談支援モニタリング',desc:'対象月ごとに、面談調整・記録作成・次回対応を一覧化。',cols:['対象月','ケースID','担当','面談日','次の対応','対応期限','状態'],rows:[['2027-01','例-001','相談担当A','','候補日を調整','2027-01-14','日程調整中'],['2027-01','例-002','相談担当B','2027-01-09','面談記録を確認','2027-01-15','記録待ち'],['2027-01','例-003','相談担当A','2027-01-03','記録を確認済み','2027-01-08','完了']],note:'ここは進捗と書類への索引。氏名や面談本文は載せず、本番では権限管理された原本を使います。'}
+});
+const groups=[['経営管理',['sales','billing','accounting']],['人員・現場',['shifts','attendance','records']],['研修・支援品質',['training','committees','weekly','monitor','quality','docs']]];
+const $=s=>document.querySelector(s), node=(tag,t='',c='')=>{const e=document.createElement(tag);e.textContent=t;e.className=c;return e};
+let active='sales', q='', status='', editIndex=-1;
+const yen=n=>new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0}).format(n);
+const closed=s=>['完了','確認済み'].includes(s);
+const data=k=>defs[k].rows.map((row,i)=>({row,i,k})).filter(({row})=>!$('#month').value||row[0].startsWith($('#month').value));
+const sum=(k,col)=>data(k).reduce((n,x)=>n+(Number(x.row[col])||0),0);
+const btn=(t,f,c='action')=>{const b=node('button',t,c);b.type='button';b.onclick=f;return b};
+const chip=t=>node('span',t,closed(t)?'chip ok':'chip');
+function go(k){const g=groups.findIndex(([,keys])=>keys.includes(k));if(g>=0)collapsedChannels.delete(g);active=k;q='';status='';render();$('#main').focus({preventScroll:true});window.scrollTo(0,0)}
+
+const palettes=[["藍墨","明るい作業面で日常業務に使いやすい","#121722","#1D2635","#F1F4FA","#FFFFFF","#172338","#4C5E77","#365FB5","#B8CBFF"],["Discord風グレー","一枚目を基準に、チャコールの3段階と青紫の操作色","#212226","#303136","#363940","#303136","#F2F3F5","#C0C3C9","#4D58D9","#42474D"],["夜紺×シアン","勤怠や請求など、表の多い画面が見やすい","#101821","#192734","#EFF6F8","#FFFFFF","#152C38","#466471","#006B80","#A5E7F3"],["深緑×ミント","福祉事業所らしい落ち着き。旧版より色を控えめに","#101B19","#1A2B27","#F0F5F2","#FFFFFF","#1B302A","#466057","#146C55","#B8EDDA"],["墨藍×コーラル","無彩色に近い画面で操作ボタンを目立たせる","#171819","#26282D","#F7F3F1","#FFFFFF","#2C2220","#6C5550","#A94538","#FFC4B7"],["葡萄×ピンク","研修・会議などの社内ポータルに柔らかさを出す","#1D1421","#2E2032","#F8F2F7","#FFFFFF","#382139","#685165","#8C3D78","#F1C2E5"],["鉄紺×琥珀","金額や期限の画面に温かさ。警告色とは形と文言で区別","#161921","#232832","#F7F5ED","#FFFFFF","#30281C","#645A45","#8B5708","#FBE0A2"],["コーヒー×サンド","ベージュ基調で落ち着いた事務画面","#201916","#312722","#F6F2EA","#FFFCF6","#30231E","#65554B","#80583D","#EAD0B6"],["墨黒×白","業務データを主役に。色より情報の階層を優先","#111111","#232323","#F4F4F4","#FFFFFF","#222222","#535353","#373737","#E2E2E2"],["真夜中×青紫","青みの強い全体ダーク。暗い室内での作業用候補","#0B0D16","#151A2A","#101525","#1D2437","#EDF0FF","#AFBAD7","#ADBFFF","#ADBFFF"]];
+const themeKeys=['rail','side','paper','panel','ink','muted','accent','selected'];
+function applyTheme(index){
+ const p=palettes[index]; if(!p)return;
+ const root=document.documentElement;
+ themeKeys.forEach((k,i)=>root.style.setProperty('--'+k,p[i+2]));
+ root.style.setProperty('--primary-ink',index===9?'#171A2A':'#FFFFFF');
+ root.style.setProperty('--selected-ink',index===1?'#F2F3F5':'#171522');
+ root.style.setProperty('--selected-mark',index===1?'#A9B0FF':p[9]);
+ root.style.setProperty('--focus',index===1?'#A9B0FF':p[8]);
+ root.style.colorScheme=(index===1||index===9)?'dark':'light';root.dataset.theme=String(index+1);
+}
+const chooser=$('#theme');palettes.forEach((p,i)=>{const o=node('option',String(i+1).padStart(2,'0')+' '+p[0]);o.value=i;chooser.append(o)});
+chooser.value='1';chooser.onchange=()=>applyTheme(Number(chooser.value));applyTheme(1);
+const isNarrow=matchMedia('(max-width:760px)');
+function menu(open,returnFocus=true){const shown=open&&isNarrow.matches;document.body.classList.toggle('menu-open',shown);$('#mobileMenu').setAttribute('aria-expanded',String(shown));$('#main').inert=shown;if(shown)$('#menuClose').focus();else if(returnFocus&&isNarrow.matches)$('#mobileMenu').focus();}
+$('#mobileMenu').onclick=()=>menu(true);$('#menuClose').onclick=()=>menu(false);$('.scrim').onclick=()=>menu(false);
+isNarrow.addEventListener('change',()=>menu(false,false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))menu(false)});
+
+const collapsedChannels=new Set();
+function nav(){
+ const n=$('#nav'),r=$('#rail');n.replaceChildren();r.replaceChildren();
+ const channel=groups.find(([,keys])=>keys.includes(active));
+ const addIcon=(mark,label,key,selected)=>{const b=btn(mark,()=>{menu(false,false);go(key)},'');b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(selected));r.append(b)};
+ addIcon('⌂','全体サマリー','home',active==='home');r.append(node('span','','divider'));
+ groups.forEach(([label,keys],i)=>addIcon(['経','人','研'][i],label+'チャンネル',keys[0],channel?.[0]===label));
+ const add=(target,k,t,mark)=>{const b=btn('',()=>{menu(false,false);go(k)},'');const icon=node('span',mark,'channel-mark');icon.setAttribute('aria-hidden','true');b.append(icon,node('span',t));if(k===active)b.setAttribute('aria-current','page');target.append(b)};
+ add(n,'home','全体サマリー','⌂');
+ groups.forEach(([label,keys],i)=>{
+  const block=node('section','','channel-block'), list=node('div','','thread-list');list.id='threads-'+i;list.setAttribute('aria-label',label+'のスレッド');
+  const title=btn('',()=>{if(collapsedChannels.has(i))collapsedChannels.delete(i);else collapsedChannels.add(i);sync()},'channel-title');
+  title.setAttribute('aria-controls','threads-'+i);title.setAttribute('aria-label',label+'チャンネル');
+  function sync(){list.hidden=collapsedChannels.has(i);title.setAttribute('aria-expanded',String(!list.hidden));title.textContent=(list.hidden?'▸ ':'▾ ')+label}
+  sync();keys.forEach(k=>add(list,k,defs[k].title,'↳'));block.append(title,list);n.append(block);
+ });
+}
+
+let salesSourceOpen=false;
+const priorSales={
+ '2026-01':{'居宅介護':2580000,'行動援護':1640000,'重度訪問介護':1240000,'移動支援':470000,'計画相談支援':480000}
+};
+const salesMix={
+ '居宅介護':[[1,1,31],[2,2,24],[3,1,19],[4,3,15],[5,2,11]],
+ '行動援護':[[6,4,34],[7,3,27],[8,5,23],[3,4,16]],
+ '重度訪問介護':[[9,5,40],[10,6,34],[11,6,26]],
+ '移動支援':[[8,7,33],[12,7,27],[2,2,23],[6,4,17]],
+ '計画相談支援':[[4,8,38],[7,8,30],[11,8,19],[12,8,13]]
+};
+const demoHours={
+ '2027-01':[[134,160],[119,152],[126,152],[141,160],[114,144],[130,160],[78,112],[84,120]],
+ '2026-12':[[122,152],[113,144],[120,144],[127,152],[106,136],[115,152],[70,104],[74,112]]
+};
+const rate=(n,d)=>d>0?(100*n/d).toFixed(1)+'%':'—';
+const delta=(n,d)=>d>0?(n>d?'+':n<d?'−':'')+rate(Math.abs(n-d),d):'—';
+const userLabel=i=>i?'利用者 '+String(i).padStart(2,'0'):'未割当';
+const workerLabel=i=>i?'スタッフ '+String.fromCharCode(64+i):'未割当';
+const addMap=(m,k,v)=>m.set(k,(m.get(k)||0)+v);
+function salesBreakdown(rows){
+ const users=new Map(), workers=new Map(), services=new Map();
+ for(const [service,y] of rows){
+  const slots=salesMix[service]||[[0,0,100]];let rest=y;
+  for(const [i,[person,staff,weight]] of slots.entries()){
+   const value=i===slots.length-1?rest:Math.round(y*weight/100);
+   addMap(users,person,value);addMap(workers,staff,value);rest-=value;
+  }
+  addMap(services,service,y);
+ }
+ return {users,workers,services};
+}
+function salesStats(month){
+ const rows=defs.sales.rows.filter(r=>!month||r[0].startsWith(month));
+ const months=[...new Set(rows.map(r=>r[0].slice(0,7)))];
+ const previous=months.map(m=>priorSales[String(Number(m.slice(0,4))-1)+m.slice(4)]);
+ const canCompare=months.length>0&&previous.every(Boolean);
+ const prior=canCompare?salesBreakdown(previous.flatMap(p=>Object.entries(p))):null;
+ const current=salesBreakdown(rows.map(r=>[r[1],Number(r[3])||0]));
+ const hours=new Map();
+ for(const m of months){if(!demoHours[m])continue;demoHours[m].forEach(([used,available],i)=>{const priorHours=hours.get(i+1)||[0,0];hours.set(i+1,[priorHours[0]+used,priorHours[1]+available])})}
+ const total=[...current.services.values()].reduce((a,b)=>a+b,0);
+ const priorTotal=prior?[...prior.services.values()].reduce((a,b)=>a+b,0):null;
+ const [used,available]=[...hours.values()].reduce(([a,b],[c,d])=>[a+c,b+d],[0,0]);
+ return {current,prior,total,priorTotal,used,available,hours,months,hourMonths:months.filter(m=>demoHours[m]).length};
+}
+function salesTable(title,subtitle,heads,rows,limit){
+ const box=node('section','','sales-block'), head=node('header');
+ head.append(node('h2',title),node('p',subtitle));box.append(head);
+ function t(data){
+  const wrap=node('div','','sales-overflow'),tab=node('table'),thead=node('thead'),hr=node('tr'),tb=node('tbody');
+  tab.setAttribute('aria-label',title);
+  heads.forEach(x=>{const th=node('th',x);th.scope='col';hr.append(th)});thead.append(hr);tab.append(thead);
+  for(const row of data){const tr=node('tr');row.forEach((x,i)=>tr.append(node('td',x,i===1?'amount':i===2?'rate':'')));tb.append(tr)}
+  tab.append(tb);wrap.append(tab);return wrap;
+ }
+ if(!rows.length){box.append(node('p','この期間のサンプルはありません。','empty'));return box;}
+ box.append(t(rows.slice(0,limit)));
+ if(rows.length>limit){const d=node('details','','sales-more');d.append(node('summary','残り '+(rows.length-limit)+' 件を表示'),t(rows.slice(limit)));box.append(d)}
+ return box;
+}
+function salesPage(v){
+ const month=$('#month').value,s=salesStats(month);
+ const h=node('header','','sales-title'), heading=node('div');
+ heading.append(node('p','経営管理 / 売上管理','eyebrow'),node('h1','売上管理'),node('p',month?month.replace('-','年')+'月の売上と稼働':'全サンプル期間の売上と稼働'));
+ h.append(heading);v.append(h);
+ const kpis=node('div','','sales-kpis');
+ function kpi(label,value,sub){const b=node('section','','sales-kpi');b.append(node('h2',label),node('strong',value),node('small',sub));kpis.append(b)}
+ kpi('売上合計',s.months.length?yen(s.total):'—','請求額・入金額は含みません');
+ kpi(month?'前年同月比':'前年同期比',delta(s.total,s.priorTotal),s.priorTotal===null?'同じ対象月の前年データなし':(month?'前年同月 ':'前年同期 ')+yen(s.priorTotal)+' ／ 差額 '+(s.total>s.priorTotal?'+':'')+yen(s.total-s.priorTotal));
+ kpi('従業員の稼働率',rate(s.used,s.available),s.available?s.used.toLocaleString()+'h / '+s.available.toLocaleString()+'h'+(s.hourMonths<s.months.length?'（勤務データのある月のみ）':''):'勤務時間のサンプルなし');
+ v.append(kpis);
+ const cols=node('div','','sales-layout'),left=node('div','','sales-stack'),right=node('div','','sales-stack');
+ const ordered=(m,more=[])=>[...new Set([...m.keys(),...more])].sort((a,b)=>(m.get(b)||0)-(m.get(a)||0));
+ left.append(
+  salesTable('従業員別','売上順。稼働率も同じ行で確認',['従業員','売上','稼働率'],ordered(s.current.workers,s.hours.keys()).map(k=>{const hs=s.hours.get(k);return [workerLabel(k),s.current.workers.has(k)?yen(s.current.workers.get(k)):'—',hs?rate(...hs):'—']}),6)
+ );
+ right.append(salesTable('サービス種目別売上','売上順。前年同月比も併記',['サービス種目','売上','前年比'],ordered(s.current.services).map(k=>[k,yen(s.current.services.get(k)),delta(s.current.services.get(k),s.prior?.services.get(k))]),8));
+ right.append(salesTable('利用者別売上','売上順',['利用者','売上'],ordered(s.current.users).map(k=>[userLabel(k),yen(s.current.users.get(k))]),5));
+ cols.append(left,right);v.append(cols);
+ v.append(node('p','稼働率＝サービス提供時間 ÷ 勤務時間（休憩除く）。全体は時間を合算して計算。利用者別・従業員別・種目別は同じ売上の内訳なので足し合わせません。','sales-legend'));
+ v.append(node('p','架空データのみ。利用者・従業員への売上配分と勤務時間は画面確認用のサンプルです。実績や請求には連携していません。','sales-legend'));
+ const src=node('details','','sales-source');src.open=salesSourceOpen;src.ontoggle=()=>{salesSourceOpen=src.open};src.append(node('summary','サンプルの売上明細を編集'));module(src);v.append(src);
+}
+function home(v){
+ const sales=sum('sales',3),goal=sum('sales',4),pending=Object.keys(defs).flatMap(k=>data(k)).filter(x=>x.k!=='sales'&&!closed(x.row.at(-1)));
+ const actionable=pending.filter(x=>!['予定','進行中'].includes(x.row.at(-1)));
+ const deadline=({k,row})=>{const p=defs[k].cols.indexOf('対応期限');return p>=0?row[p]:['billing','accounting','records','quality','docs'].includes(k)?row[0]:''};
+ const hero=node('div','','hero');hero.append(node('p','CARE OPERATIONS / OVERVIEW','tag'),node('h1','総合業務ダッシュボード'),node('p','売上と今月の確認事項'));v.append(hero);
+ const cards=node('div','','grid');
+ [['売上実績',yen(sales),goal?'目標比 '+Math.round(sales/goal*100)+'%':'目標未登録','sales'],['請求と入金の差',yen(sum('billing',2)-sum('billing',3)),'遅延額とは異なります','billing'],['勤怠の要確認',data('attendance').filter(x=>x.row.at(-1)==='要確認').length+'件','打刻漏れなど','attendance'],['研修の未完了',data('training').filter(x=>!closed(x.row.at(-1))).length+'件','振替・資料の確認','training']].forEach(([t,val,d,k])=>{const b=btn('',()=>go(k),'card');b.append(node('span',t),node('strong',val),node('small',d));cards.append(b)});v.append(cards);
+ const pair=node('div','','pair'), chart=node('section','','box'),todo=node('section','','box');chart.append(node('h2','売上の内訳'),node('p','サービス別・表示月の実績','muted'));
+ const by=new Map();data('sales').forEach(({row})=>by.set(row[1],(by.get(row[1])||0)+(Number(row[3])||0)));const vals=[...by].sort((a,b)=>b[1]-a[1]);
+ for(const [label,val]of vals){const r=node('div','','barrow'),bar=node('div','','bar'),fill=node('i');bar.setAttribute('aria-hidden','true');fill.style.width=(vals[0][1]>0?100*val/vals[0][1]:0)+'%';bar.append(fill);r.append(node('span',label),bar,node('b',yen(val)));chart.append(r)}if(!vals.length)chart.append(node('p','選択した月にサンプルはありません。','empty'));
+ todo.append(node('h2','先に見る確認事項'),node('p',actionable.length+'件。期限があるものを先に表示。','muted'));
+ actionable.sort((a,b)=>(deadline(a)||'9999').localeCompare(deadline(b)||'9999')).slice(0,7).forEach(x=>{const b=btn('',()=>go(x.k),'task'),label=node('span');label.append(node('strong',x.k==='shifts'?'シフト未割当':x.row[1]),node('small',defs[x.k].title+(deadline(x)?' ・ 期限 '+deadline(x):'')));b.append(label,chip(x.row.at(-1)));todo.append(b)});if(!actionable.length)todo.append(node('p','選択した月に確認事項はありません。','empty'));pair.append(chart,todo);v.append(pair);
+}
+function matching(){return data(active).filter(x=>(!q||x.row.some(s=>String(s).toLowerCase().includes(q.toLowerCase())))&&(!status||x.row.at(-1)===status))}
+function drawTable(){
+ const dest=$('#table');dest.replaceChildren();const list=matching(),d=defs[active];$('#count').textContent=list.length+' 件';
+ if(!list.length){dest.append(node('p','該当する行はありません。表示月や絞り込みを変えてください。','empty'));return}
+ const wrap=node('div','','scroll');wrap.tabIndex=0;wrap.setAttribute('aria-label',d.title+'の一覧（横にスクロールできます）');const tab=node('table');const head=node('thead'), hr=node('tr');
+ [...d.cols,'操作'].forEach(c=>{const th=node('th',c);th.scope='col';hr.append(th)});head.append(hr);tab.append(head);const tb=node('tbody');
+ list.forEach(({row,i})=>{const r=node('tr');row.forEach((s,j)=>{const td=node('td');if(j===row.length-1)td.append(chip(s));else td.textContent=d.cols[j].includes('（円）')&&s!==''?yen(Number(s)):s||'未入力';r.append(td)});const td=node('td'),b=btn('編集',()=>edit(i));b.setAttribute('aria-label',row[1]+'を編集');td.append(b);r.append(td);tb.append(r)});tab.append(tb);wrap.append(tab);dest.append(wrap);
+}
+function module(v){
+ const d=defs[active],heading=node('div');heading.id='heading';heading.append(node('h1',d.title),node('p',d.desc,'muted'));v.append(heading,node('p',d.note,'helper'));
+ const box=node('section','','box'), tools=node('div','','box-head'),filters=node('div','','control'),search=node('input'),select=node('select');
+ search.type='search';search.placeholder='キーワードで絞る';search.setAttribute('aria-label','キーワードで絞る');search.value=q;
+ select.setAttribute('aria-label','状態で絞る');for(const s of ['',...new Set(d.rows.map(r=>r.at(-1)))]){const o=node('option',s||'すべての状態');o.value=s;select.append(o)}select.value=status;
+ const c=node('span','','muted');c.id='count';c.setAttribute('role','status');filters.append(search,select,c);
+ tools.append(filters,btn('＋ サンプル行を追加',()=>edit(-1),'action primary'));const tbl=node('div');tbl.id='table';box.append(tools,tbl);v.append(box);
+ search.oninput=()=>{q=search.value;drawTable()};select.onchange=()=>{status=select.value;drawTable()};drawTable();
+}
+function edit(i){editIndex=i;const d=defs[active],f=$('#fields');f.replaceChildren();$('#editTitle').textContent=d.title+'：'+(i<0?'サンプル行を追加':'サンプル行を編集');
+ d.cols.forEach((t,j)=>{const l=node('label',t);let inp=node(j===d.cols.length-1?'select':'input');inp.name='f'+j;
+ if(inp.tagName==='SELECT'){for(const s of new Set([...end,...d.rows.map(r=>r.at(-1))]))inp.append(node('option',s))}
+ else if(t.includes('（円）')||t==='休憩（分）'){inp.type='number';inp.min='0';inp.step='1'}
+ else if(j===0)inp.type=t==='対象月'?'month':'date';
+ else if(['面談日','対応期限'].includes(t))inp.type='date';
+ else if(['予定開始','予定終了','出勤','退勤'].includes(t))inp.type='time';
+ else inp.maxLength=180;
+ inp.required=j<=1||j===d.cols.length-1;
+ inp.value=i<0?j===0&&$('#month').value?($('#month').value+(t==='対象月'?'':'-01')):j===d.cols.length-1?'予定':'':d.rows[i][j];l.append(inp);f.append(l)});
+ $('#dialog').showModal();
+}
+$('#form').onsubmit=e=>{e.preventDefault();const d=defs[active],fd=new FormData(e.target),row=d.cols.map((_,j)=>String(fd.get('f'+j)||'').trim());if(!row[1]){$('#fields input[name=f1]').focus();return}if(editIndex<0)d.rows.push(row);else d.rows[editIndex]=row;$('#dialog').close();q='';status='';const selected=$('#month').value;if(selected&&!row[0].startsWith(selected))$('#month').value=row[0].slice(0,7);render();$('#notice').textContent='この画面に反映しました。再読み込みすると初期サンプルに戻ります。';const target=active==='sales'?$('.sales-title h1'):$('#heading');target.setAttribute('tabindex','-1');target.focus()};
+$('#cancel').onclick=()=>$('#dialog').close();$('#month').oninput=render;$('#resetMonth').onclick=()=>{$('#month').value='';render()};
+function render(){nav();const v=$('#view');v.replaceChildren();$('#notice').textContent='';active==='home'?home(v):active==='sales'?salesPage(v):module(v)}
+render();
+</script></body></html>
